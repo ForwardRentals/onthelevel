@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On the Level — Website Design Concepts</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b211a;--body:#6b5d51;--line:#e9e2d9;--bg:#f8f5f0;--accent:#9a5b2e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:72px 24px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+p.intro{color:var(--body);max-width:580px;margin-bottom:48px;font-size:1.02rem}
+.cards{display:grid;gap:18px}
+a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 32px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.t1{background:#f3e6da;color:#9a5b2e}
+.t2{background:#eae6df;color:#5b4a39}
+.t3{background:#e4ece8;color:#3f6b52}
+.card h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.card p{color:var(--body);font-size:.95rem}
+.card .go{display:inline-block;margin-top:14px;font-weight:700;font-size:.92rem;color:var(--accent)}
+footer{margin-top:56px;color:#a99b8c;font-size:.85rem}
+@media (max-width:520px){.wrap{padding:48px 20px}a.card{padding:24px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Website Redesign Concepts</div>
+  <h1>On the Level — Tile, Stone &amp; Hardwood</h1>
+  <p class="intro">Three design directions for the new onthelevelbc.com — same content, three different looks. Open each one (they work great on your phone too) and let me know which feels right. Anything can be mixed and matched.</p>
+  <div class="cards">
+    <a class="card" href="option1/">
+      <span class="tag t1">Option 1</span>
+      <h2>Warm &amp; Crafted</h2>
+      <p>Rich walnut tones, big confident headlines, and a hands-on, master-craftsman feel. Showcases the materials — wood grain, stone, tile — front and centre.</p>
+      <span class="go">View Option 1 →</span>
+    </a>
+    <a class="card" href="option2/">
+      <span class="tag t2">Option 2</span>
+      <h2>Established &amp; Premium</h2>
+      <p>Serif headlines, muted earth tones, hairline borders and generous whitespace. Reads like a high-end flooring studio that's been trusted for decades.</p>
+      <span class="go">View Option 2 →</span>
+    </a>
+    <a class="card" href="option3/">
+      <span class="tag t3">Option 3</span>
+      <h2>Clean &amp; Modern</h2>
+      <p>Light, airy, and contemporary with a calm sage accent and a numbered service list. A fresh, modern trades look that loads fast on any phone.</p>
+      <span class="go">View Option 3 →</span>
+    </a>
+  </div>
+  <footer>Prepared for On the Level &middot; Tile, Stone &amp; Hardwood &middot; Squamish &amp; Sea to Sky, BC</footer>
+</div>
+</body>
+</html>
