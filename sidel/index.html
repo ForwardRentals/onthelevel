@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidel C Ren — Website Design Concepts</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a0f;--bg2:#0c111a;--ink:#f3f6fb;--muted:#9aa6b8;--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.04);--heat:#ff6a2b;--cool:#36c6ff;--cool2:#5ee6c4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Sora',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:80px 24px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--heat),var(--cool));box-shadow:0 0 14px var(--cool);margin-right:10px;vertical-align:middle}
+.kicker{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cool);margin-bottom:14px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.025em;margin-bottom:14px;line-height:1.05}
+.grad{background:linear-gradient(90deg,var(--heat),#ffd98a 45%,var(--cool) 72%,var(--cool2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.intro{color:var(--muted);max-width:620px;margin-bottom:14px;font-size:1.05rem;font-weight:300}
+.spine{height:7px;border-radius:999px;background:linear-gradient(90deg,var(--heat),#ffd98a 45%,var(--cool) 72%,var(--cool2));margin:30px 0 48px;max-width:620px;box-shadow:0 0 36px rgba(54,198,255,.25)}
+.cards{display:grid;gap:18px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 34px;text-decoration:none;color:inherit;transition:border-color .18s,transform .18s,background .18s}
+a.card:hover{border-color:var(--cool);transform:translateY(-3px);background:rgba(255,255,255,.06)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px;border:1px solid var(--line)}
+.t1{color:#ffb24a}.t2{color:#cfd6e0}.t3{color:#5ee6c4}
+.card h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+.card p{color:var(--muted);font-size:.97rem;font-weight:300}
+.card .go{display:inline-block;margin-top:16px;font-weight:700;font-size:.92rem;color:var(--cool)}
+.note{margin-top:46px;padding:22px 26px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--muted);font-size:.92rem;font-weight:300}
+.note b{color:var(--ink);font-weight:600}
+footer{margin-top:40px;color:#5d6b80;font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Website Concepts · Combined Brand</div>
+  <h1><span class="dot"></span>Sidel C Ren — <span class="grad">Stop the Waste</span></h1>
+  <p class="intro">Three design directions for the new combined site — pulling Sidel Systems, Novacab, and TESS Energy into one brand: <em>"Sidel C Ren distributes Novacab TESS thermal batteries, enhancing energy efficiency in commercial buildings."</em></p>
+  <p class="intro">Same content, three different looks — each built as an immersive, scroll-driven page (works great on your phone too). Open each one and let me know which feels right. Anything can be mixed and matched.</p>
+  <div class="spine"></div>
+  <div class="cards">
+    <a class="card" href="option1/">
+      <span class="tag t1">Concept 1</span>
+      <h2>Heat-to-Clean — Cinematic</h2>
+      <p>Dark, premium cleantech. The warm-to-cool "rejected heat → clean wattage" gradient runs through the whole page, with full-bleed hero imagery, scroll-triggered reveals, animated stat counters, and parallax. Feels like a funded energy startup.</p>
+      <span class="go">View Concept 1 →</span>
+    </a>
+    <a class="card" href="option2/">
+      <span class="tag t2">Concept 2</span>
+      <h2>Industrial Engine — Technical</h2>
+      <p>Steel, blueprint grid, and bold condensed type. Numbered engineering process, spec slabs, a hardware cutaway, and a ticker of the tech stack. Leans into Sidel's waste-heat engineering heritage. Unmistakably serious.</p>
+      <span class="go">View Concept 2 →</span>
+    </a>
+    <a class="card" href="option3/">
+      <span class="tag t3">Concept 3</span>
+      <h2>Stop the Waste — Mission &amp; Friendly</h2>
+      <p>Warm, approachable, conversion-focused. Big plain-English claims, soft shapes, floating stat cards, a simple 3-step explainer, testimonial guarantee, and an FAQ. Built to turn visitors into booked audits.</p>
+      <span class="go">View Concept 3 →</span>
+    </a>
+  </div>
+  <div class="note">
+    <b>About these mocks:</b> All copy and stats are pulled from the three real sites (Sidel Systems, Novacab, TESS Energy), and the product photos are the real units. Contact details are placeholders. These are design concepts — not a live site — so nothing here is wired up to a backend yet.
+  </div>
+  <footer>Prepared for Mark · Sidel C Ren · combines Sidel Systems · Novacab · TESS Energy</footer>
+</div>
+</body>
+</html>

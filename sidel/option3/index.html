@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidel C Ren — Stop the Waste | Mission</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Stop the waste. Sidel C Ren turns the heat your building throws away into clean power — with Novacab TESS thermal batteries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf7ef; --cream2:#f3ecdf; --ink:#241c14; --body:#5f5446;
+  --line:#e7dccb; --hot:#ef5a23; --amber:#f5a623; --teal:#108a6e; --sky:#2a9fd6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Fraunces',serif}
+
+#prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:200;background:linear-gradient(90deg,var(--hot),var(--amber),var(--teal))}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;transition:.25s}
+nav.solid{background:rgba(251,247,239,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
+.brand .leaf{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--hot),var(--amber));display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem}
+.navlinks{display:flex;gap:26px;font-size:.92rem;font-weight:500;color:var(--body)}
+.navlinks a:hover{color:var(--hot)}
+.navcta{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:999px;font-weight:700;font-size:.88rem}
+@media(max-width:860px){.navlinks{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 28px 60px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0}
+.b1{width:520px;height:520px;background:radial-gradient(var(--amber),transparent 70%);top:-120px;right:-80px}
+.b2{width:480px;height:480px;background:radial-gradient(var(--teal),transparent 70%);bottom:-160px;left:-120px;opacity:.35}
+.hero-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:600;color:var(--teal);margin-bottom:24px}
+.pill .d{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--hot)}
+.hero p.lead{font-size:1.18rem;color:var(--body);max-width:520px;margin-bottom:32px}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{padding:15px 28px;border-radius:999px;font-weight:700;font-size:.96rem;transition:transform .15s,box-shadow .2s}
+.btn.primary{background:var(--hot);color:#fff;box-shadow:0 12px 30px rgba(239,90,35,.3)}
+.btn.text{color:var(--ink);font-weight:700}
+.btn:hover{transform:translateY(-2px)}
+.hero-art{position:relative}
+.hero-art img{width:100%;border-radius:24px;box-shadow:0 30px 70px rgba(36,28,20,.22);border:6px solid #fff}
+.floatcard{position:absolute;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 16px 40px rgba(36,28,20,.16);font-weight:700;display:flex;align-items:center;gap:12px;animation:float 4s ease-in-out infinite}
+.floatcard .big{font-family:'Fraunces';font-size:1.7rem;color:var(--hot)}
+.fc1{bottom:-22px;left:-22px}.fc2{top:-22px;right:-18px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr}.hero-art{order:-1;max-width:420px}}
+
+/* big statement */
+.statement{padding:120px 28px;text-align:center;max-width:1000px;margin:0 auto}
+.statement h2{font-family:'Fraunces';font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.statement h2 .hl{background:linear-gradient(transparent 62%,rgba(245,166,35,.45) 62%);padding:0 4px}
+.statement p{color:var(--body);font-size:1.15rem;max-width:620px;margin:26px auto 0}
+
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* stat band */
+.band{background:var(--ink);color:var(--cream);padding:90px 28px}
+.band .wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.band .num{font-family:'Fraunces';font-size:clamp(3rem,8vw,5rem);font-weight:600;line-height:1;background:linear-gradient(135deg,var(--amber),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.band .lbl{color:#d8cdbc;margin-top:14px;font-size:.98rem}
+@media(max-width:760px){.band .wrap{grid-template-columns:1fr;gap:44px}}
+
+/* how it works - cards */
+.how{max-width:1080px;margin:0 auto;padding:110px 28px}
+.kick{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);font-weight:700;margin-bottom:14px}
+.how h2{font-family:'Fraunces';font-size:clamp(2rem,5vw,3.2rem);font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
+.how .sub{color:var(--body);max-width:560px;font-size:1.08rem;margin-bottom:54px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;transition:transform .2s,box-shadow .2s}
+.c:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(36,28,20,.12)}
+.c .step{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:'Fraunces';font-weight:600;font-size:1.3rem;color:#fff;margin-bottom:20px}
+.c1 .step{background:var(--hot)}.c2 .step{background:var(--amber)}.c3 .step{background:var(--teal)}
+.c h3{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+.c p{color:var(--body);font-size:.97rem}
+.c .from{display:inline-block;margin-top:16px;font-size:.76rem;font-weight:700;color:var(--teal);background:var(--cream2);padding:5px 12px;border-radius:999px}
+@media(max-width:820px){.cards3{grid-template-columns:1fr}}
+
+/* split feature */
+.split{max-width:1080px;margin:0 auto;padding:60px 28px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.split.rev .txt{order:2}
+.split img{width:100%;border-radius:22px;box-shadow:0 24px 50px rgba(36,28,20,.14)}
+.split h3{font-family:'Fraunces';font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+.split p{color:var(--body);font-size:1.05rem;margin-bottom:14px}
+.checks{list-style:none;margin-top:18px}
+.checks li{padding:8px 0 8px 32px;position:relative;font-weight:500}
+.checks li::before{content:"✓";position:absolute;left:0;top:6px;width:22px;height:22px;background:var(--teal);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.74rem;font-weight:800}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:28px}.split.rev .txt{order:0}}
+
+/* applications chips */
+.appsec{max-width:1080px;margin:0 auto;padding:100px 28px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:600;display:flex;align-items:center;gap:9px;transition:.2s}
+.chip:hover{border-color:var(--hot);transform:translateY(-2px)}
+
+/* testimonial / guarantee */
+.testi{background:var(--cream2);padding:110px 28px}
+.testi .wrap{max-width:880px;margin:0 auto;text-align:center}
+.stars{color:var(--amber);font-size:1.4rem;letter-spacing:3px;margin-bottom:22px}
+.testi blockquote{font-family:'Fraunces';font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.testi .who{margin-top:28px;font-weight:700}
+.testi .who span{display:block;color:var(--body);font-weight:500;font-size:.95rem}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto;padding:100px 28px}
+.faq h2{font-family:'Fraunces';font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:600;text-align:center;margin-bottom:44px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 24px;margin-bottom:14px;transition:.2s}
+details[open]{box-shadow:0 14px 34px rgba(36,28,20,.08)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--hot);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--body);padding:0 0 22px;margin:0}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;margin:0 16px 16px;border-radius:32px;background:linear-gradient(135deg,var(--hot),var(--amber));color:#fff;text-align:center;padding:100px 28px}
+.cta h2{font-family:'Fraunces';font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:600;margin-bottom:16px}
+.cta p{max-width:540px;margin:0 auto 34px;font-size:1.12rem;opacity:.95}
+.cta .btn.primary{background:#fff;color:var(--hot)}
+.cta .btn.text{color:#fff;border:2px solid rgba(255,255,255,.6);padding:13px 26px;border-radius:999px}
+.cta .btnrow{justify-content:center}
+
+footer{padding:60px 28px 40px}
+.foot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot .col h5{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--body);margin-bottom:14px;font-weight:700}
+.foot .col a,.foot .col p{display:block;color:var(--body);margin-bottom:8px;font-weight:500}
+.foot .col a:hover{color:var(--hot)}
+.legal{max-width:1080px;margin:40px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:#9c8f7c;font-size:.84rem}
+.legal b{color:var(--hot)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav id="nav">
+  <a class="brand" href="#top"><span class="leaf">↻</span>Sidel C Ren</a>
+  <div class="navlinks">
+    <a href="#why">Why</a><a href="#how">How it works</a><a href="#who">Who it's for</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="navcta" href="#contact">Get a free audit</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="pill"><span class="d"></span>Now distributing Novacab TESS thermal batteries</span>
+      <h1>Your building<br>throws away<br><em>half its energy.</em></h1>
+      <p class="lead">Let's stop that. Sidel C Ren captures the heat your boilers waste, banks it in a thermal battery, and hands it back as clean power — so you save money <em>and</em> the planet.</p>
+      <div class="btnrow">
+        <a class="btn primary" href="#contact">Get your free energy audit</a>
+        <a class="btn text" href="#how">How it works ↓</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="../assets/tess-crane.png" alt="TESS thermal battery being installed">
+      <div class="floatcard fc1"><span class="big">40%</span><span>less<br>energy waste</span></div>
+      <div class="floatcard fc2"><span class="big">100%</span><span>buy-back<br>guarantee</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- statement -->
+<section class="statement">
+  <h2 class="reveal serif">Right now, up to <span class="hl">60% of the power</span> you buy is leaving the building as wasted heat — straight up the chimney.</h2>
+  <p class="reveal d1">That's the U.S. Department of Energy's number, not ours. The good news? That heat is money. And we know exactly how to get it back.</p>
+</section>
+
+<!-- stat band -->
+<div class="band">
+  <div class="wrap">
+    <div class="reveal"><div class="num" data-count="60" data-suffix="%">0%</div><div class="lbl">of purchased manufacturing energy is rejected as waste heat</div></div>
+    <div class="reveal d1"><div class="num" data-count="40" data-suffix="%">0%</div><div class="lbl">less energy waste with a Sidel C Ren system</div></div>
+    <div class="reveal d2"><div class="num" data-count="15" data-suffix="%">0%</div><div class="lbl">fuel-cost drop measured at a real school site</div></div>
+  </div>
+</div>
+
+<!-- how it works -->
+<section class="how" id="how">
+  <div class="kick reveal">How it works</div>
+  <h2 class="reveal d1 serif">Three simple steps. One big result.</h2>
+  <p class="sub reveal d2">We combine three proven technologies into one system that pays for itself — and we handle every part of it for you.</p>
+  <div class="cards3">
+    <div class="c c1 reveal d1"><div class="step">1</div><h3>We catch the heat</h3><p>A Sidel SRU condenser bolts onto your existing boiler and grabs the heat (and clean water!) that used to disappear up the flue.</p><span class="from">from Sidel Systems</span></div>
+    <div class="c c2 reveal d2"><div class="step">2</div><h3>We store it</h3><p>That heat charges a Novacab TESS thermal battery — think of it as a giant rechargeable battery, but for heat instead of electricity.</p><span class="from">from Novacab</span></div>
+    <div class="c c3 reveal d3"><div class="step">3</div><h3>You use it anytime</h3><p>When you need power, the smart converter turns that stored heat back into clean electricity — cutting your bill and your emissions.</p><span class="from">from TESS Energy</span></div>
+  </div>
+</section>
+
+<!-- split feature -->
+<div class="split reveal">
+  <div class="txt">
+    <div class="kick">The hardware</div>
+    <h3 class="serif">Meet the thermal battery.</h3>
+    <p>The Novacab TESS unit is the heart of the system. Built tough for plant floors and rooftops, it uses a special phase-change material to soak up heat and hold it until you're ready.</p>
+    <ul class="checks">
+      <li>Retrofits to equipment you already own</li>
+      <li>Mid- and high-temperature versions</li>
+      <li>Pairs heat storage with smart conversion</li>
+      <li>Installed and serviced by Sidel C Ren</li>
+    </ul>
+  </div>
+  <img src="../assets/nova-gen4.jpg" alt="Novacab TESS thermal battery unit">
+</div>
+
+<div class="split rev reveal">
+  <div class="txt">
+    <div class="kick">Why it matters</div>
+    <h3 class="serif">Save money. Cut carbon. Make water.</h3>
+    <p>This isn't either/or. The same system that shrinks your energy bill also shrinks your carbon footprint — and even pulls clean water out of your exhaust.</p>
+    <ul class="checks">
+      <li><b>Save money</b> — lower bills from day one</li>
+      <li><b>Reduce emissions</b> — burn less fuel per output</li>
+      <li><b>Create water</b> — recover it from flue gas</li>
+      <li><b>Peak shaving</b> — dodge the priciest grid hours</li>
+    </ul>
+  </div>
+  <img src="../assets/nova-datacenter.jpg" alt="Commercial building application">
+</div>
+
+<!-- who it's for -->
+<section class="appsec" id="who">
+  <div class="kick reveal">Who it's for</div>
+  <h2 class="reveal d1 serif" style="font-family:'Fraunces';font-size:clamp(2rem,5vw,3.2rem);font-weight:600;letter-spacing:-.01em">If your building runs hot, this is for you.</h2>
+  <div class="chips reveal d2">
+    <span class="chip">🏭 Manufacturing</span><span class="chip">💾 Data centers</span><span class="chip">🏢 Office towers</span>
+    <span class="chip">🏥 Hospitals</span><span class="chip">🛒 Grocery &amp; retail</span><span class="chip">🏛️ Government</span>
+    <span class="chip">🏟️ Stadiums</span><span class="chip">📄 Pulp &amp; paper</span><span class="chip">🍷 Food &amp; beverage</span>
+  </div>
+</section>
+
+<!-- testimonial / guarantee -->
+<div class="testi">
+  <div class="wrap reveal">
+    <div class="stars">★★★★★</div>
+    <blockquote>"You'll be 100% satisfied with the money saved, emissions reduced, and water conserved — or we'll buy your unit back from you. Period."</blockquote>
+    <div class="who">The Sidel C Ren Iron-Clad Guarantee<span>Trusted at IBM Bromont, Kruger, E&amp;J Gallo, Darigold &amp; more</span></div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2 class="reveal serif">Questions, answered.</h2>
+  <details class="reveal"><summary>Do I have to replace my boilers?</summary><p>Nope. That's the whole point. Our system retrofits onto the boilers and furnaces you already have — so you start saving without ripping anything out.</p></details>
+  <details class="reveal"><summary>How much can I actually save?</summary><p>It depends on your building, but high-volume sites typically cut energy waste by up to 40%. We start with a free audit so you get a real number, not a guess.</p></details>
+  <details class="reveal"><summary>What's a "thermal battery"?</summary><p>It's a unit that stores heat instead of electricity, using a synthetic phase-change material. You charge it with recovered heat, then draw clean power back out whenever you need it.</p></details>
+  <details class="reveal"><summary>How do we get started?</summary><p>Three steps: request a consultation (virtual or on-site), receive and accept your custom system plan, then experience the results with ongoing energy monitoring.</p></details>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <h2 class="reveal serif">Ready to stop the waste?</h2>
+  <p class="reveal d1">Get a free, no-obligation energy audit and we'll show you exactly what your wasted heat is worth.</p>
+  <div class="btnrow reveal d2">
+    <a class="btn primary" href="mailto:hello@sidelcren.com">Book my free audit</a>
+    <a class="btn text" href="tel:+18054621250">Call (805) 462-1250</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="col">
+      <a class="brand" href="#top" style="margin-bottom:14px"><span class="leaf">↻</span>Sidel C Ren</a>
+      <p>Turning wasted heat<br>into clean power.</p>
+    </div>
+    <div class="col"><h5>How it works</h5><a href="#how">Catch the heat</a><a href="#how">Store it</a><a href="#how">Use it anytime</a></div>
+    <div class="col"><h5>Company</h5><a href="#who">Who it's for</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div class="col"><h5>Get in touch</h5><p>hello@sidelcren.com</p><p>(805) 462-1250</p><p>Plattsburgh, NY · USA</p></div>
+  </div>
+  <div class="legal">Mock concept prepared for <b>Sidel C Ren</b> · combines Sidel Systems · Novacab · TESS Energy · Not a live site</div>
+</footer>
+
+<script>
+const prog=document.getElementById('prog'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('solid',h.scrollTop>40);},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let s=null;const step=t=>{s=s||t;const k=Math.min((t-s)/1500,1);el.textContent=Math.round((1-Math.pow(1-k,3))*end)+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);cio.unobserve(el);}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidel C Ren — Waste-Heat Engineering | Industrial</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Engineered waste-heat recovery and thermal storage. Sidel C Ren distributes Novacab TESS thermal batteries for commercial and industrial buildings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eceae4; --panel:#f6f5f1; --steel:#1b1e22; --steel2:#2a2f36;
+  --ink:#16181b; --muted:#5c6168; --line:#d4d1c8; --hot:#e8521f; --cyan:#127a8c;
+  --blue:#16364a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace}
+.cond{font-family:'Archivo Narrow',sans-serif}
+
+/* blueprint grid bg */
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:42px 42px}
+
+#prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:200;background:var(--hot)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:14px 26px;background:rgba(236,234,228,.0);transition:background .25s,box-shadow .25s;border-bottom:2px solid transparent}
+nav.solid{background:var(--paper);border-color:var(--steel)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:1.1rem;text-transform:uppercase}
+.brand .mk{width:30px;height:30px;background:var(--steel);color:#fff;display:grid;place-items:center;font-family:'IBM Plex Mono';font-weight:600;font-size:.78rem;border-radius:4px}
+.navlinks{display:flex;gap:8px}
+.navlinks a{font-family:'IBM Plex Mono';font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 12px;border:1px solid transparent}
+.navlinks a:hover{color:var(--ink);border-color:var(--line)}
+.navcta{background:var(--hot);color:#fff;padding:10px 18px;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;border-radius:3px}
+@media(max-width:880px){.navlinks{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;border-bottom:3px solid var(--steel)}
+.hero-l{padding:140px 50px 60px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.tagstrip{font-family:'IBM Plex Mono';font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.tagstrip b{color:var(--hot)}
+h1{font-family:'Archivo';font-weight:900;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.92;letter-spacing:-.035em;text-transform:uppercase;margin-bottom:24px}
+h1 .out{color:transparent;-webkit-text-stroke:2px var(--steel)}
+.hero-l p{font-size:1.12rem;color:var(--muted);max-width:520px;margin-bottom:34px}
+.hero-r{background:var(--steel);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-r img{width:100%;height:100%;object-fit:cover;opacity:.9;mix-blend-mode:luminosity}
+.hero-r .badge{position:absolute;bottom:0;left:0;right:0;background:var(--hot);color:#fff;font-family:'IBM Plex Mono';font-size:.8rem;padding:14px 20px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.06em}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:15px 28px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem;border-radius:3px;transition:transform .12s}
+.btn.solid{background:var(--steel);color:#fff}
+.btn.line{border:2px solid var(--steel);color:var(--steel)}
+.btn:hover{transform:translateY(-2px)}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.hero-r{min-height:46vh;order:-1}.hero-l{padding:120px 28px 50px}}
+
+/* ticker */
+.ticker{background:var(--steel);color:var(--paper);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--hot)}
+.ticker .run{display:inline-block;padding:14px 0;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em;animation:scroll 26s linear infinite}
+.ticker .run span{padding:0 22px;color:var(--paper)}
+.ticker .run b{color:var(--hot)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:100px 50px;border-bottom:2px solid var(--line);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.idx{font-family:'IBM Plex Mono';font-size:.8rem;color:var(--hot);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+h2{font-family:'Archivo';font-weight:900;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.sechead p{color:var(--muted);max-width:420px;font-size:1rem}
+@media(max-width:760px){section{padding:70px 24px}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+
+/* stat slab */
+.slabs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--steel)}
+.slab{padding:44px 32px;border-right:2px solid var(--steel)}
+.slab:last-child{border-right:0}
+.slab .big{font-family:'Archivo';font-weight:900;font-size:clamp(3rem,7vw,5rem);line-height:.9;letter-spacing:-.04em;color:var(--hot)}
+.slab .small{font-family:'IBM Plex Mono';font-size:.86rem;color:var(--muted);margin-top:14px;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:760px){.slabs{grid-template-columns:1fr}.slab{border-right:0;border-bottom:2px solid var(--steel)}.slab:last-child{border-bottom:0}}
+
+/* process — numbered engineered */
+.proc{display:grid;gap:0;border:2px solid var(--steel)}
+.prow{display:grid;grid-template-columns:120px 1fr 1.1fr;border-bottom:2px solid var(--steel);background:var(--panel)}
+.prow:last-child{border-bottom:0}
+.prow .pn{background:var(--steel);color:#fff;font-family:'Archivo';font-weight:900;font-size:3rem;display:grid;place-items:center}
+.prow .pt{padding:34px 30px;border-right:2px solid var(--line)}
+.prow .pt h3{font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px}
+.prow .pt .tag{font-family:'IBM Plex Mono';font-size:.72rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+.prow .pd{padding:34px 30px;color:var(--muted);display:flex;align-items:center}
+@media(max-width:760px){.prow{grid-template-columns:70px 1fr}.prow .pn{font-size:2rem}.prow .pd{grid-column:1/-1;border-top:2px solid var(--line);padding:22px 24px}.prow .pt{border-right:0}}
+
+/* spec cards */
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--steel);background:var(--steel)}
+.spec{background:var(--panel);padding:36px 30px;border-right:2px solid var(--steel)}
+.spec:last-child{border-right:0}
+.spec .ic{font-family:'IBM Plex Mono';font-size:.78rem;color:var(--hot);margin-bottom:16px;text-transform:uppercase;letter-spacing:.1em}
+.spec h3{font-size:1.3rem;font-weight:800;margin-bottom:10px;text-transform:uppercase}
+.spec p{color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.specs{grid-template-columns:1fr}.spec{border-right:0;border-bottom:2px solid var(--steel)}.spec:last-child{border-bottom:0}}
+
+/* cutaway */
+.cut{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--steel);align-items:stretch}
+.cut .img{background:#fff;display:flex;align-items:center;justify-content:center;padding:30px;border-right:2px solid var(--steel)}
+.cut .img img{max-width:100%;max-height:440px;object-fit:contain;mix-blend-mode:multiply}
+.cut .txt{padding:50px 44px;background:var(--panel)}
+.cut .txt ul{list-style:none;margin-top:20px}
+.cut .txt li{padding:14px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono';font-size:.92rem;display:flex;gap:14px}
+.cut .txt li b{color:var(--hot);min-width:34px}
+@media(max-width:760px){.cut{grid-template-columns:1fr}.cut .img{border-right:0;border-bottom:2px solid var(--steel)}.cut .txt{padding:36px 26px}}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--steel)}
+.app{padding:32px 22px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.app:nth-child(4n){border-right:0}
+.app .ic{font-size:1.7rem;margin-bottom:14px}
+.app h4{font-weight:800;text-transform:uppercase;font-size:1rem;margin-bottom:6px}
+.app p{font-size:.82rem;color:var(--muted);font-family:'IBM Plex Mono'}
+@media(max-width:880px){.apps{grid-template-columns:1fr 1fr}.app:nth-child(4n){border-right:2px solid var(--line)}.app:nth-child(2n){border-right:0}}
+
+/* guarantee dark */
+.guar{background:var(--steel);color:var(--paper);border-bottom:3px solid var(--hot)}
+.guar .wrap{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.guar .seal{font-family:'Archivo';font-weight:900;font-size:5rem;line-height:.8;color:var(--hot);text-transform:uppercase;-webkit-text-stroke:2px var(--hot);color:transparent}
+.guar h2{color:#fff;margin-bottom:18px}
+.guar p{font-size:1.3rem;font-weight:300;max-width:760px;color:#d6d2c8}
+@media(max-width:760px){.guar .wrap{grid-template-columns:1fr;gap:20px}.guar .seal{font-size:3rem}}
+
+/* proof ticker */
+.clients{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--steel)}
+.clients span{flex:1 1 33%;padding:26px;text-align:center;font-family:'Archivo Narrow';font-weight:700;font-size:1.2rem;text-transform:uppercase;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+@media(max-width:600px){.clients span{flex:1 1 50%}}
+
+/* CTA */
+.cta{background:var(--blue);color:#fff;text-align:center;border-bottom:0}
+.cta h2{color:#fff}
+.cta p{color:#b9c6d0;max-width:560px;margin:18px auto 32px;font-size:1.08rem}
+.cta .btnrow{justify-content:center}
+.cta .btn.solid{background:var(--hot)}
+.cta .btn.line{border-color:#fff;color:#fff}
+
+footer{background:var(--steel);color:#aeb4bc;padding:50px;font-family:'IBM Plex Mono';font-size:.86rem}
+.footgrid{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.footgrid b{color:#fff;display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;font-size:.74rem}
+.footgrid a{display:block;margin-bottom:6px}.footgrid a:hover{color:#fff}
+.legal{max-width:1180px;margin:30px auto 0;border-top:1px solid #3a3f46;padding-top:18px;color:#6b7178}
+.legal i{color:var(--hot);font-style:normal}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav id="nav">
+  <a class="brand" href="#top"><span class="mk">SCR</span>Sidel C Ren</a>
+  <div class="navlinks">
+    <a href="#data">Data</a><a href="#process">Process</a><a href="#system">System</a><a href="#apps">Applications</a><a href="#contact">Contact</a>
+  </div>
+  <a class="navcta" href="#contact">Request Audit</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-l grid-bg">
+    <div class="tagstrip"><span>EST. ENGINEERING</span><span><b>●</b> WASTE-HEAT RECOVERY</span><span>THERMAL STORAGE</span></div>
+    <h1>Waste heat<br>is a <span class="out">resource.</span><br>Engineer it.</h1>
+    <p>Sidel C Ren retrofits proven waste-heat recovery to your boilers and stores it in a Novacab TESS thermal battery — clean, dispatchable power from energy you already bought.</p>
+    <div class="btnrow">
+      <a class="btn solid" href="#contact">Request an Energy Audit</a>
+      <a class="btn line" href="#process">See the Process</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="../assets/tess-crane.png" alt="TESS unit installation">
+    <div class="badge"><span>MODEL · TESS / SRU</span><span>ON-SITE INSTALL ▸</span></div>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="run">
+    <span>🔥 REJECTED HEAT</span><b>/</b><span>SRU FLUE-GAS CONDENSER</span><b>/</b><span>SPCM PHASE CHANGE</span><b>/</b><span>TESS THERMAL BATTERY</span><b>/</b><span>SMART ENERGY CONVERTER</span><b>/</b><span>⚡ CLEAN WATTAGE</span>
+    <span>🔥 REJECTED HEAT</span><b>/</b><span>SRU FLUE-GAS CONDENSER</span><b>/</b><span>SPCM PHASE CHANGE</span><b>/</b><span>TESS THERMAL BATTERY</span><b>/</b><span>SMART ENERGY CONVERTER</span><b>/</b><span>⚡ CLEAN WATTAGE</span>
+  </div>
+</div>
+
+<!-- data -->
+<section id="data">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="reveal"><div class="idx">01 / The Numbers</div><h2>The waste is<br>measurable.</h2></div>
+      <p class="reveal d1">The U.S. Department of Energy quantified the leak years ago. We engineer it back into your balance sheet.</p>
+    </div>
+    <div class="slabs reveal d1">
+      <div class="slab"><div class="big" data-count="60" data-suffix="%">0%</div><div class="small">Manufacturing energy rejected as waste heat — U.S. DOE</div></div>
+      <div class="slab"><div class="big" data-count="50" data-suffix="%">0%</div><div class="small">Purchased energy lost at high-volume facilities</div></div>
+      <div class="slab"><div class="big" data-count="15" data-suffix="%">0%</div><div class="small">Fuel-consumption cut measured at DuPhare H.S.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- process -->
+<section id="process" class="grid-bg">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="reveal"><div class="idx">02 / The Pathway</div><h2>Heat-to-Clean,<br>in three stages.</h2></div>
+      <p class="reveal d1">A single integrated retrofit built from three field-proven technologies — Sidel, Novacab, and TESS.</p>
+    </div>
+    <div class="proc reveal d1">
+      <div class="prow"><div class="pn">01</div><div class="pt"><h3>Recapture</h3><span class="tag">Sidel · SRU Flue-Gas Condenser</span></div><div class="pd">Bolts onto existing boilers and furnaces. Pulls rejected heat — and clean condensed water — from exhaust before it leaves the stack.</div></div>
+      <div class="prow"><div class="pn">02</div><div class="pt"><h3>Store</h3><span class="tag">Novacab · TESS + SPCM</span></div><div class="pd">Recovered heat charges a thermal battery using Synthetic Phase Change Material as a thermal shock-absorber. Energy banked for load leveling.</div></div>
+      <div class="prow"><div class="pn">03</div><div class="pt"><h3>Convert</h3><span class="tag">TESS · Smart Energy Converter / ORC</span></div><div class="pd">On demand, stored heat is converted to clean, dispatchable wattage — cutting bills, emissions, and peak-grid dependence.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- system / cutaway -->
+<section id="system">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="reveal"><div class="idx">03 / The Hardware</div><h2>Novacab TESS<br>thermal battery.</h2></div>
+      <p class="reveal d1">Manufactured, shipped, and installed across North America. We handle audit, spec, install, and savings reporting.</p>
+    </div>
+    <div class="cut reveal d1">
+      <div class="img"><img src="../assets/nova-gen4.jpg" alt="Novacab TESS unit cutaway"></div>
+      <div class="txt">
+        <h3 style="font-size:1.6rem;font-weight:800;text-transform:uppercase">Built for the plant floor &amp; the rooftop</h3>
+        <ul>
+          <li><b>A.</b> Mid- &amp; high-temperature TESS configurations</li>
+          <li><b>B.</b> SPCM core — synthetic phase-change thermal absorber</li>
+          <li><b>C.</b> Hybridized EES + TES for efficiency &amp; load leveling</li>
+          <li><b>D.</b> TESS-ORC option for direct heat-to-power conversion</li>
+          <li><b>E.</b> Retrofit-ready — pairs with the Sidel SRU condenser</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- spec trio -->
+<section class="grid-bg">
+  <div class="wrap">
+    <div class="specs reveal">
+      <div class="spec"><div class="ic">↘ Benefit 01</div><h3>Save Money</h3><p>Retrofit to existing equipment and run at maximum efficiency from day one. The system is built to pay for itself.</p></div>
+      <div class="spec"><div class="ic">↘ Benefit 02</div><h3>Reduce Emissions</h3><p>Less fuel burned per unit of output means a measurably smaller carbon footprint — quantified, not estimated.</p></div>
+      <div class="spec"><div class="ic">↘ Benefit 03</div><h3>Create Water</h3><p>Condensing exhaust recovers clean water from flue gas — conserving the world's #1 natural resource.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- applications -->
+<section id="apps">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="reveal"><div class="idx">04 / Deployment</div><h2>Where it earns<br>its keep.</h2></div>
+      <p class="reveal d1">High-volume, high-load buildings see the fastest return.</p>
+    </div>
+    <div class="apps reveal d1">
+      <div class="app"><div class="ic">🏭</div><h4>Industrial</h4><p>Mfg + chemical plants</p></div>
+      <div class="app"><div class="ic">💾</div><h4>Data Centers</h4><p>Data + cryptomining</p></div>
+      <div class="app"><div class="ic">🏢</div><h4>Office</h4><p>High-rise + HQ</p></div>
+      <div class="app"><div class="ic">🏛️</div><h4>Government</h4><p>Federal + state</p></div>
+      <div class="app"><div class="ic">🛒</div><h4>Commercial</h4><p>Retail + grocery</p></div>
+      <div class="app"><div class="ic">🏟️</div><h4>Specialty</h4><p>Stadiums + museums</p></div>
+      <div class="app"><div class="ic">🏥</div><h4>Hospitals</h4><p>24/7 thermal load</p></div>
+      <div class="app"><div class="ic">📄</div><h4>Pulp &amp; Paper</h4><p>Process heat</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- guarantee -->
+<section class="guar">
+  <div class="wrap">
+    <div class="seal reveal">★★★</div>
+    <div class="reveal d1">
+      <div class="idx">05 / The Iron-Clad Guarantee</div>
+      <h2>We'll buy it back.</h2>
+      <p>"You will be 100% satisfied with the money saved, CO₂ emissions reduced, water conserved, and exceptional service — or we'll buy your unit back from you. Period."</p>
+    </div>
+  </div>
+</section>
+
+<!-- clients -->
+<section>
+  <div class="wrap">
+    <div class="idx reveal" style="margin-bottom:24px">06 / Proven On-Site</div>
+    <div class="clients reveal d1">
+      <span>IBM Bromont</span><span>Kruger Pulp &amp; Paper</span><span>Montreal Stock Exch.</span><span>DuPhare H.S.</span><span>Darigold</span><span>E&amp;J Gallo</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="idx reveal" style="color:#7fb3c7">07 / Get Started</div>
+    <h2 class="reveal d1">Request an audit.</h2>
+    <p class="reveal d2">Consultation → custom system plan → measured results. Virtual or on-site, no obligation. Find out what your rejected heat is worth.</p>
+    <div class="btnrow reveal d3">
+      <a class="btn solid" href="mailto:hello@sidelcren.com">Email an Engineer</a>
+      <a class="btn line" href="tel:+18054621250">(805) 462-1250</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footgrid">
+    <div><b>Sidel C Ren</b>Distributor of Novacab<br>TESS thermal batteries.<br>Stop the waste.</div>
+    <div><b>System</b><a href="#process">SRU Recovery</a><a href="#system">TESS Battery</a><a href="#process">Smart Converter</a></div>
+    <div><b>Company</b><a href="#apps">Applications</a><a href="#data">Results</a><a href="#contact">Contact</a></div>
+    <div><b>Contact</b><a href="mailto:hello@sidelcren.com">hello@sidelcren.com</a><a href="tel:+18054621250">(805) 462-1250</a><a>Plattsburgh, NY · USA</a></div>
+  </div>
+  <div class="legal">Mock concept prepared for <i>Sidel C Ren</i> — combines Sidel Systems · Novacab · TESS Energy. Not a live site.</div>
+</footer>
+
+<script>
+const prog=document.getElementById('prog'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('solid',h.scrollTop>40);},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let s=null;const step=t=>{s=s||t;const k=Math.min((t-s)/1400,1);el.textContent=Math.round((1-Math.pow(1-k,3))*end)+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);cio.unobserve(el);}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
